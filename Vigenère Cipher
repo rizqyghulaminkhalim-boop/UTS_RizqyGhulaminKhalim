@@ -1,0 +1,58 @@
+def vigenere_encrypt(plain_text, key):
+    cipher_text = ""
+    key = key.upper()
+    key_index = 0
+    
+    for char in plain_text.upper():
+        if char.isalpha():
+            # Bab 5: Implementasi Teori Bilangan (Aritmetika Modular)
+            # Mengubah huruf ke angka (A=0, B=1, ... Z=25)
+            p = ord(char) - ord('A')
+            k = ord(key[key_index % len(key)]) - ord('A')
+            
+            # Rumus Enkripsi: (P + K) mod 26
+            c = (p + k) % 26
+            
+            # Mengembalikan angka ke huruf
+            cipher_text += chr(c + ord('A'))
+            
+            # Iterasi kunci (Bab 4: Algoritma)
+            key_index += 1
+        else:
+            # Bab 1: Logika (Jika bukan huruf, biarkan tetap)
+            cipher_text += char
+            
+    return cipher_text
+
+def vigenere_decrypt(cipher_text, key):
+    plain_text = ""
+    key = key.upper()
+    key_index = 0
+    
+    for char in cipher_text.upper():
+        if char.isalpha():
+            # Bab 3: Implementasi Fungsi Invers
+            c = ord(char) - ord('A')
+            k = ord(key[key_index % len(key)]) - ord('A')
+            
+            # Rumus Dekripsi: (C - K) mod 26
+            p = (c - k) % 26
+            
+            plain_text += chr(p + ord('A'))
+            key_index += 1
+        else:
+            plain_text += char
+            
+    return plain_text
+
+# --- Contoh Penggunaan untuk Demo ---
+pesan_asli = "MATEMATIKA DISKRIT"
+kata_kunci = "KUNCI"
+
+pesan_rahasia = vigenere_encrypt(pesan_asli, kata_kunci)
+pesan_kembali = vigenere_decrypt(pesan_rahasia, kata_kunci)
+
+print(f"Plaintext  : {pesan_asli}")
+print(f"Kata Kunci : {kata_kunci}")
+print(f"Ciphertext : {pesan_rahasia}")
+print(f"Hasil Balik: {pesan_kembali}")
